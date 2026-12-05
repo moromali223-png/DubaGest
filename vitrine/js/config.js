@@ -23,10 +23,10 @@ window.DUBAGEST_CONFIG = {
   // Téléchargement Android APK officiel
   android: {
     // URL directe officielle du binaire APK sur le CDN GitHub Releases (téléchargement direct garanti sur tout navigateur)
-    apkUrl: 'https://github.com/moromali223-png/DubaGest/releases/download/v1.0.7/DubaGest-Android.apk',
+    apkUrl: 'https://github.com/moromali223-png/DubaGest/releases/download/v1.0.8/DubaGest-Android.apk',
     nomFichier: 'DubaGest-Android.apk',
-    version: '1.0.7',
-    taille: '114.1 Mo',
+    version: '1.0.8',
+    taille: '112.4 Mo',
     datePublication: 'Décembre 2026',
     estDisponible: true,
     // Google Play Store (mettre l'URL dès publication)

@@ -1,22 +1,19 @@
 {
     "version": 1,
-    "updated_at": "2026-12-05T14:51:00.134Z",
+    "updated_at": "2026-12-05T20:32:22Z",
     "android": {
-        "latest_version": "1.0.7",
-        "version_code": 10,
+        "latest_version": "1.0.8",
+        "version_code": 11,
         "minimum_supported_version": "1.0.0",
         "minimum_supported_code": 1,
         "apk_url": "https://dubagest.com/downloads/DubaGest-Android.apk",
-        "sha256": "c04ea17dac0fddf375b5bfb6cb6b9b809c26a6d90ab90589945ac6c1516c0f6b",
-            "file_size": 55935302,
+        "sha256": "f378d5cfb77308f85d0eae2d5d40a44f1a15e389dd7e31e801447aba250defb5",
+        "file_size": 117850491,
         "force_update": false,
         "release_date": "2026-12-05",
         "release_notes": [
-            "Mise à jour Android officielle DubaGest v1.0.6",
-            "Comptabilité professionnelle SYSCOHADA 100 % automatique (Pro, export PDF & CSV)",
-            "Module Orange Money / Mobile Money (Dépôt, Retrait, Approvisionnement UV, PDF & CSV)",
-            "Mouvements de stock : totaux Entrées/Sorties, bilan par produit et filtre par date",
-            "Nouveaux modèles de documents (Éditorial Noir & Crème, Agence Sobre, Artisan & Prestige)",
+            "Mise à jour Android officielle DubaGest v1.0.8",
+            "Correction des lots créés en double lors de la réception d'un achat",
             "Vérification cryptographique intégrale SHA-256"
         ]
     },
