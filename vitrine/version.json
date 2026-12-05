@@ -2,13 +2,13 @@
     "version": 1,
     "updated_at": "2026-12-05T14:51:00.134Z",
     "android": {
-        "latest_version": "1.0.6",
-        "version_code": 9,
+        "latest_version": "1.0.7",
+        "version_code": 10,
         "minimum_supported_version": "1.0.0",
         "minimum_supported_code": 1,
         "apk_url": "https://dubagest.com/downloads/DubaGest-Android.apk",
-        "sha256": "1eae6d0a7965703341a0bc6def9168cccae89e5b04126428381a649c97b227f0",
-        "file_size": 55935315,
+        "sha256": "c04ea17dac0fddf375b5bfb6cb6b9b809c26a6d90ab90589945ac6c1516c0f6b",
+            "file_size": 55935302,
         "force_update": false,
         "release_date": "2026-12-05",
         "release_notes": [
@@ -21,7 +21,7 @@
         ]
     },
     "pwa": {
-        "latest_version": "1.0.6",
+        "latest_version": "1.0.7",
         "minimum_supported_version": "1.0.0",
         "force_update": false,
         "release_date": "2026-12-05",
