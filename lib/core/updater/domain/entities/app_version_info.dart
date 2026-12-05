@@ -1,7 +1,7 @@
 /// Configuration statique de version officielle de l'application
 abstract final class AppVersionConfig {
-  static const String currentVersionName = '1.0.7';
-  static const int currentVersionCode = 10;
+  static const String currentVersionName = '1.0.8';
+  static const int currentVersionCode = 11;
 }
 
 /// Statut de disponibilité de la mise à jour

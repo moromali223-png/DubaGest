@@ -807,8 +807,14 @@ void main() {
 
       expect(tables, contains('produits'));
       expect(tables, contains('achats'));
-      expect(tables, contains('lots_stock'));
+      expect(tables, isNot(contains('lots_stock')));
       expect(tables, contains('receptions'));
+
+      final etatFinal = await etat();
+      final achatRecu = etatFinal.achats.single;
+      final lotRecu = etatFinal.lots.singleWhere((lot) => lot.achatId == achatRecu.id);
+      final reception = etatFinal.receptions.single;
+      expect(lotRecu.id, reception.lignes.single.id);
     });
 
     // -------------------------------------------------------------------------

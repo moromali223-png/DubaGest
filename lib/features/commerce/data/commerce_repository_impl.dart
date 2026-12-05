@@ -149,7 +149,7 @@ class CommerceRepositoryImpl implements CommerceRepository {
     await _local.insererReception(r);
     for (final l in lotsCrees) {
       await _local.insererLot(l);
-      await _envoyer(uid, 'lots_stock', l.id, SyncOperationType.insert, CommerceMapper.lotPayload(l, creation: true));
+      // Le serveur crée ce lot depuis la réception avec le même identifiant.
     }
     for (final m in entrees) {
       await _local.insererMouvement(m);

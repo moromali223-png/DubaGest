@@ -2,7 +2,7 @@ name: dubagest
 description: "DubaGest — gestion Commerce, Services et Immobilier (mobile-first, offline-first)."
 publish_to: 'none'
 
-version: 1.0.7+10
+version: 1.0.8+11
 
 environment:
   sdk: ^3.11.5

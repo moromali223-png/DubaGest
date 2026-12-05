@@ -699,7 +699,7 @@ class GererCommerce {
       recues.add(l.copyWith(recu: l.recu + q));
       if (!q.estPositif) continue;
       final id = _uuid.v4();
-      final lotId = _uuid.v4();
+      final lotId = id;
       final base = q.fois(l.facteur);
       final avant = etat.quantiteBoutique(l.produitId, achat.perimetreId);
       final p = etat.produit(l.produitId);
