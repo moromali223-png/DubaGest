@@ -39,12 +39,12 @@
   "redirects": [
     {
       "source": "/downloads/DubaGest-Android.apk",
-      "destination": "https://github.com/moromali223-png/DubaGest/releases/download/v1.0.4/DubaGest-Android.apk",
+      "destination": "https://github.com/moromali223-png/DubaGest/releases/download/v1.0.7/DubaGest-Android.apk",
       "permanent": false
     },
     {
       "source": "/downloads/(.*)",
-      "destination": "https://github.com/moromali223-png/DubaGest/releases/download/v1.0.4/DubaGest-Android.apk",
+      "destination": "https://github.com/moromali223-png/DubaGest/releases/download/v1.0.7/DubaGest-Android.apk",
       "permanent": false
     },
     {
@@ -75,6 +75,21 @@
     {
       "source": "/inscription",
       "destination": "https://app.dubagest.com/register",
+      "permanent": false
+    },
+    {
+      "source": "/v/:slug",
+      "destination": "https://app.dubagest.com/v/:slug",
+      "permanent": false
+    },
+    {
+      "source": "/vitrine/:slug",
+      "destination": "https://app.dubagest.com/vitrine/:slug",
+      "permanent": false
+    },
+    {
+      "source": "/boutique/:slug",
+      "destination": "https://app.dubagest.com/boutique/:slug",
       "permanent": false
     }
   ],
