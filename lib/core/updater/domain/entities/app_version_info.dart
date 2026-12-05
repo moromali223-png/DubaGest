@@ -1,15 +1,11 @@
 /// Configuration statique de version officielle de l'application
 abstract final class AppVersionConfig {
-  static const String currentVersionName = '1.0.4';
-  static const int currentVersionCode = 5;
+  static const String currentVersionName = '1.0.6';
+  static const int currentVersionCode = 9;
 }
 
 /// Statut de disponibilité de la mise à jour
-enum UpdateAvailability {
-  upToDate,
-  optionalUpdate,
-  mandatoryUpdate,
-}
+enum UpdateAvailability { upToDate, optionalUpdate, mandatoryUpdate }
 
 /// Informations complètes sur une version d'application (Android APK ou PWA)
 class AppVersionInfo {
@@ -75,4 +71,3 @@ class AppVersionManifest {
     );
   }
 }
-

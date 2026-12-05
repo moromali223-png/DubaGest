@@ -77,7 +77,7 @@
     // Boutons APK Android
     const apkButtons = document.querySelectorAll('.action-apk');
     apkButtons.forEach((btn) => {
-      const targetUrl = config.android.apkUrl || 'https://github.com/moromali223-png/DubaGest/releases/download/v1.0.3/DubaGest-Android.apk';
+      const targetUrl = config.android.apkUrl || 'https://github.com/moromali223-png/DubaGest/releases/download/v1.0.6/DubaGest-Android.apk';
       btn.href = targetUrl;
       btn.setAttribute('target', '_blank');
       btn.setAttribute('rel', 'noopener noreferrer');
@@ -92,7 +92,7 @@
           showToast('Le fichier APK est temporairement en cours de mise à jour. Veuillez réessayer dans quelques instants.', 'warning');
           return;
         }
-        showToast(`Téléchargement de l'APK officiel DubaGest (${config.android.taille || '109 Mo'}) en cours...`, 'info');
+        showToast(`Téléchargement de l'APK officiel DubaGest (${config.android.taille || '114.1 Mo'}) en cours...`, 'info');
       });
     });
 

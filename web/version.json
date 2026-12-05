@@ -1,35 +1,36 @@
 {
     "version": 1,
-    "updated_at": "2026-11-25T15:04:28.050Z",
+    "updated_at": "2026-12-02T23:44:47.319Z",
     "android": {
-        "latest_version": "1.0.4",
-        "version_code": 5,
+        "latest_version": "1.0.6",
+        "version_code": 9,
         "minimum_supported_version": "1.0.0",
         "minimum_supported_code": 1,
         "apk_url": "https://dubagest.com/downloads/DubaGest-Android.apk",
-        "sha256": "e409f537af3e625b5ea62989cd02d503f43d8d14c4d4c7d102fec0bdb6453320",
-        "file_size": 54640085,
+        "sha256": "ea21f0bb716f190f962a0f86616420e56b58f3ef9b4637ffa1c23796af1007a5",
+        "file_size": 119685663,
         "force_update": false,
-        "release_date": "2026-11-25",
+        "release_date": "2026-12-02",
         "release_notes": [
-            "Mise à jour Android officielle DubaGest v1.0.4",
-            "Correction réactivité des dialogues et de l'archivage",
-            "Sélection et affichage des lots de stock",
-            "Enregistrement ultra-rapide des interventions et contrats de service",
+            "Mise à jour Android officielle DubaGest v1.0.6",
+            "Comptabilité professionnelle SYSCOHADA 100 % automatique (Pro, export PDF & CSV)",
+            "Module Orange Money / Mobile Money (Dépôt, Retrait, Approvisionnement UV, PDF & CSV)",
+            "Mouvements de stock : totaux Entrées/Sorties, bilan par produit et filtre par date",
+            "Nouveaux modèles de documents (Éditorial Noir & Crème, Agence Sobre, Artisan & Prestige)",
             "Vérification cryptographique intégrale SHA-256"
         ]
     },
     "pwa": {
-        "latest_version": "1.0.4",
+        "latest_version": "1.0.6",
         "minimum_supported_version": "1.0.0",
         "force_update": false,
-        "release_date": "2026-11-25",
+        "release_date": "2026-12-02",
         "release_notes": [
-            "Mise à jour PWA officielle DubaGest v1.0.4",
-            "Correction réactivité des dialogues et de l'archivage",
-            "Sélection et affichage des lots de stock",
-            "Enregistrement ultra-rapide des interventions et contrats de service",
-            "Téléversement photos en tâche de fond fluide"
+            "Mise à jour PWA officielle DubaGest v1.0.6",
+            "Comptabilité professionnelle SYSCOHADA 100 % automatique (Pro, export PDF & CSV)",
+            "Module Orange Money / Mobile Money (Dépôt, Retrait, Approvisionnement UV, PDF & CSV)",
+            "Mouvements de stock : totaux Entrées/Sorties, bilan par produit et filtre par date",
+            "Nouveaux modèles de documents (Éditorial Noir & Crème, Agence Sobre, Artisan & Prestige)"
         ]
     }
 }

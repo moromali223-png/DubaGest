@@ -5,18 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   
-  <title>DubaGest — La gestion simple de votre activité (Commerce, Services, Immobilier)</title>
-  <meta name="description" content="Application de gestion tout-en-un pour entrepreneurs, commerçants et PME. Suivi de stock, ventes, caisse, devis et gestion locative. 100% hors-ligne et installable en PWA sur iPhone et Android sans App Store.">
-  <meta name="keywords" content="DubaGest, gestion commerciale Mali, logiciel de caisse Bamako, gestion locative Afrique, PWA gestion hors-ligne, suivi de stock FCFA, application gestion entreprise">
+  <title>DubaGest — Logiciel de gestion commerciale, caisse, stock, site vitrine &amp; immobilier (Mali &amp; Afrique)</title>
+  <meta name="description" content="DubaGest : application tout-en-un pour commerçants, prestataires de services, agences immobilières et microfinance. Stock, ventes, caisse, devis, factures, site vitrine &amp; catalogue WhatsApp. Fonctionne 100% hors-ligne sur Android, iPhone (PWA) et PC.">
+  <meta name="keywords" content="DubaGest, logiciel gestion commerciale Mali, application caisse Bamako, gestion stock FCFA, site vitrine boutique WhatsApp, logiciel facturation devis reçu, gestion locative Afrique, microfinance Mali, application gestion hors-ligne">
   <meta name="author" content="DubaGest">
-  
-  <!-- Open Graph / Réseaux sociaux -->
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://dubagest.com/">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <link rel="canonical" href="https://dubagest.com/">
-  <meta property="og:title" content="DubaGest — La gestion simple de votre activité">
-  <meta property="og:description" content="Centralisez votre commerce, vos prestations de services, vos locations et votre trésorerie. Fonctionne 100% hors-ligne.">
-  <meta property="og:image" content="icons/Icon-512.png">
+
+  <!-- Open Graph / Réseaux sociaux (WhatsApp, Facebook, LinkedIn) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="DubaGest">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:url" content="https://dubagest.com/">
+  <meta property="og:title" content="DubaGest — La gestion simple de votre activité (Commerce, Services, Vitrine &amp; Immobilier)">
+  <meta property="og:description" content="Centralisez votre commerce, vos prestations de services, votre site vitrine avec catalogue WhatsApp, vos locations et votre trésorerie. 100% hors-ligne.">
+  <meta property="og:image" content="https://dubagest.com/icons/Icon-512.png">
+  <meta property="og:image:width" content="512">
+  <meta property="og:image:height" content="512">
+  <meta property="og:image:alt" content="Logo DubaGest — Application de gestion pour entreprises">
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="DubaGest — Logiciel de gestion commerciale, caisse, stock &amp; site vitrine">
+  <meta name="twitter:description" content="Suivi de stock, ventes, caisse, factures, devis et site vitrine WhatsApp. Fonctionne 100% hors-ligne sur Android, iPhone et PC.">
+  <meta name="twitter:image" content="https://dubagest.com/icons/Icon-512.png">
   
   <!-- PWA & Mobile Web App -->
   <meta name="theme-color" content="#1E7E4E">
@@ -30,23 +42,89 @@
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
   
   <!-- Stylesheets -->
-  <link rel="stylesheet" href="css/style.css?v=2.1">
+  <link rel="stylesheet" href="css/style.css?v=2.2">
   
-  <!-- Données structurées Schema.org pour le SEO -->
+  <!-- Données structurées Schema.org pour le SEO Google -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "DubaGest",
-    "operatingSystem": "iOS, Android, Windows, macOS, Web",
-    "applicationCategory": "BusinessApplication",
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "XOF",
-      "lowPrice": "1000",
-      "highPrice": "5000"
-    },
-    "description": "Application de gestion tout-en-un (Commerce, Services, Immobilier, Finances) conçue pour les PME et commerçants, fonctionnant 100% hors-ligne."
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "DubaGest",
+        "url": "https://dubagest.com/",
+        "logo": "https://dubagest.com/icons/Icon-512.png",
+        "telephone": "+22398028499",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Bamako",
+          "addressCountry": "ML"
+        },
+        "identifier": "RCCM ML-BKO-01-2026-A-05814"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "DubaGest",
+        "url": "https://dubagest.com/",
+        "downloadUrl": "https://dubagest.com/downloads/DubaGest-Android.apk",
+        "operatingSystem": "Android, iOS, Windows, macOS, Web",
+        "applicationCategory": "BusinessApplication",
+        "inLanguage": "fr",
+        "offers": {
+          "@type": "AggregateOffer",
+          "priceCurrency": "XOF",
+          "lowPrice": "1000",
+          "highPrice": "5000",
+          "offerCount": "4"
+        },
+        "description": "Application de gestion tout-en-un (Commerce, Stock, Caisse, Factures, Devis, Site Vitrine & Catalogue WhatsApp, Services, Immobilier, Microfinance) conçue pour les PME et commerçants, fonctionnant 100% hors-ligne."
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "L'application fonctionne-t-elle réellement sans connexion Internet ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui, à 100%. DubaGest intègre une base de données locale hors-ligne pour vendre au comptoir, saisir des dépenses, modifier vos stocks et émettre des reçus même sans réseau, avec synchronisation automatique dès le retour d'Internet."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment installer DubaGest sur iPhone sans passer par l'App Store ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ouvrez app.dubagest.com dans Safari sur iPhone, appuyez sur Partager puis sur « Sur l'écran d'accueil » pour installer la PWA DubaGest."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Mes données commerciales et financières sont-elles sécurisées ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Vos données sont strictement isolées par entreprise grâce au Row Level Security (RLS) sur Supabase et stockées localement de façon sécurisée."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Puis-je ajouter mes employés (vendeurs, gestionnaires de stock) ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Oui. DubaGest intègre un système d'invitation sécurisé par code PIN à 6 chiffres avec rôles et permissions dédiés par point de vente."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Comment changer de formule d'abonnement ?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Depuis les paramètres de l'application (section Abonnement), vous pouvez changer de formule à tout moment sans perdre vos données historiques."
+            }
+          }
+        ]
+      }
+    ]
   }
   </script>
 </head>
@@ -137,7 +215,7 @@
             </a>
 
             <!-- Bouton APK Android (masqué automatiquement sur iPhone) -->
-            <a id="hero-apk-btn" href="https://github.com/moromali223-png/DubaGest/releases/download/v1.0.3/DubaGest-Android.apk" class="btn btn-primary btn-lg action-apk" target="_blank" rel="noopener noreferrer" aria-label="Télécharger l'APK Android">
+            <a id="hero-apk-btn" href="https://github.com/moromali223-png/DubaGest/releases/download/v1.0.6/DubaGest-Android.apk" class="btn btn-primary btn-lg action-apk" target="_blank" rel="noopener noreferrer" aria-label="Télécharger l'APK Android">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
@@ -390,12 +468,12 @@
             </div>
           </div>
 
-          <!-- Carte 1 : NORMAL -->
+          <!-- Carte 1 : NORMAL (Essentielle) -->
           <div class="plan-card">
-            <div class="plan-badge">Démarrage</div>
+            <div class="plan-badge">Essentielle</div>
             <div class="plan-header">
               <h3 class="plan-title">Normal</h3>
-              <p class="plan-desc">Idéal pour démarrer avec une seule activité et une petite équipe.</p>
+              <p class="plan-desc">Idéal pour démarrer avec une boutique physique en solo.</p>
             </div>
             <div class="plan-price-wrap">
               <span class="plan-price">1 000</span>
@@ -403,28 +481,28 @@
               <span class="plan-period">/ mois</span>
             </div>
             <div class="plan-quotas">
-              <div class="quota-item"><span><strong>1</strong> activité au choix</span></div>
-              <div class="quota-item"><span><strong>1</strong> boutique ou agence</span></div>
-              <div class="quota-item"><span><strong>3</strong> utilisateurs max (Commerce)</span></div>
+              <div class="quota-item"><span><strong>1</strong> seul utilisateur</span></div>
+              <div class="quota-item"><span><strong>35</strong> produits max</span></div>
+              <div class="quota-item"><span><strong>1</strong> modèle facture &amp; reçu</span></div>
             </div>
             <hr class="plan-divider">
             <ul class="plan-features">
-              <li><span class="check-icon">✓</span> <span>1 activité au choix (Commerce, Services ou Immo)</span></li>
+              <li><span class="check-icon">✓</span> <span>Gestion du stock, produits et ventes</span></li>
+              <li><span class="check-icon">✓</span> <span>Caisse, dettes et dépenses</span></li>
+              <li><span class="check-icon">✓</span> <span>1 modèle de facture et 1 modèle de reçu</span></li>
               <li><span class="check-icon">✓</span> <span>Fonctionnement 100% hors-ligne</span></li>
-              <li><span class="check-icon">✓</span> <span>Suivi de stock, ventes et dépenses</span></li>
-              <li><span class="check-icon">✓</span> <span>Génération de devis et factures PDF</span></li>
             </ul>
             <div class="plan-action">
               <a href="#se-connecter" class="btn btn-outline btn-block action-login">Choisir la formule Normal</a>
             </div>
           </div>
 
-          <!-- Carte 2 : MOYEN (Populaire) -->
+          <!-- Carte 2 : MOYEN (Professionnelle - Populaire) -->
           <div class="plan-card plan-featured">
-            <div class="plan-badge">Le plus choisi</div>
+            <div class="plan-badge">Professionnelle</div>
             <div class="plan-header">
               <h3 class="plan-title">Moyen</h3>
-              <p class="plan-desc">Pour les entreprises combinant deux activités avec plusieurs boutiques.</p>
+              <p class="plan-desc">Pour les boutiques avec équipe, site vitrine et plusieurs modèles.</p>
             </div>
             <div class="plan-price-wrap">
               <span class="plan-price">2 000</span>
@@ -432,29 +510,29 @@
               <span class="plan-period">/ mois</span>
             </div>
             <div class="plan-quotas">
-              <div class="quota-item"><span><strong>2</strong> activités combinables</span></div>
-              <div class="quota-item"><span><strong>2</strong> boutiques ou points de vente</span></div>
-              <div class="quota-item"><span><strong>7</strong> utilisateurs max (Commerce)</span></div>
+              <div class="quota-item"><span><strong>7</strong> utilisateurs max</span></div>
+              <div class="quota-item"><span><strong>150</strong> produits max</span></div>
+              <div class="quota-item"><span><strong>Site vitrine</strong> inclus</span></div>
             </div>
             <hr class="plan-divider">
             <ul class="plan-features">
-              <li><span class="check-icon">✓</span> <span>2 activités combinables (ex. Commerce + Services)</span></li>
-              <li><span class="check-icon">✓</span> <span>Jusqu'à 2 boutiques ou points de vente</span></li>
-              <li><span class="check-icon">✓</span> <span>Rôles d'équipe (Vendeur, Stock, Superviseur)</span></li>
-              <li><span class="check-icon">✓</span> <span>Dossiers dettes & créances clients</span></li>
-              <li><span class="check-icon">✓</span> <span>Analyses de marges et intelligence commerciale</span></li>
+              <li><span class="check-icon">✓</span> <span>Jusqu'à 7 utilisateurs (2 gestionnaires, 2 vendeurs, 2 superviseurs)</span></li>
+              <li><span class="check-icon">✓</span> <span>Maximum 150 produits différents</span></li>
+              <li><span class="check-icon">✓</span> <span>Accès au module Site vitrine WhatsApp</span></li>
+              <li><span class="check-icon">✓</span> <span>Plusieurs modèles de factures et de reçus</span></li>
+              <li><span class="check-icon">✓</span> <span>Inventaire &amp; valeur réelle du stock</span></li>
             </ul>
             <div class="plan-action">
               <a href="#se-connecter" class="btn btn-primary btn-block action-login">Choisir la formule Moyen</a>
             </div>
           </div>
 
-          <!-- Carte 3 : PRO -->
+          <!-- Carte 3 : PRO (Premium) -->
           <div class="plan-card">
-            <div class="plan-badge">Entreprise & Réseau</div>
+            <div class="plan-badge">Premium · Illimité</div>
             <div class="plan-header">
               <h3 class="plan-title">Pro</h3>
-              <p class="plan-desc">Toute la puissance de DubaGest sans aucune limite d'utilisateurs ni de boutiques.</p>
+              <p class="plan-desc">Accès total et illimité à tous les modules avancés de DubaGest.</p>
             </div>
             <div class="plan-price-wrap">
               <span class="plan-price">5 000</span>
@@ -462,22 +540,50 @@
               <span class="plan-period">/ mois</span>
             </div>
             <div class="plan-quotas">
-              <div class="quota-item"><span><strong>3</strong> activités réunies</span></div>
-              <div class="quota-item"><span>Boutiques <strong>illimitées</strong></span></div>
               <div class="quota-item"><span>Utilisateurs <strong>illimités</strong></span></div>
+              <div class="quota-item"><span>Produits <strong>illimités</strong></span></div>
+              <div class="quota-item"><span>Modèles <strong>illimités</strong></span></div>
             </div>
             <hr class="plan-divider">
             <ul class="plan-features">
-              <li><span class="check-icon">✓</span> <span>Les 3 activités : Commerce + Services + Immobilier</span></li>
-              <li><span class="check-icon">✓</span> <span>Boutiques, magasins et agences illimités</span></li>
-              <li><span class="check-icon">✓</span> <span>Utilisateurs et collaborateurs illimités</span></li>
-              <li><span class="check-icon">✓</span> <span>Gestion immobilière complète (loyers, baux)</span></li>
-              <li><span class="check-icon">✓</span> <span>Support prioritaire dédié 7j/7</span></li>
+              <li><span class="check-icon">✓</span> <span>Site vitrine, produits et utilisateurs illimités</span></li>
+              <li><span class="check-icon">✓</span> <span>Module intelligent &amp; bilans avancés</span></li>
+              <li><span class="check-icon">✓</span> <span>Module Orange Money (Dépôt &amp; Retrait)</span></li>
+              <li><span class="check-icon">✓</span> <span>Comptabilité automatisée SYSCOHADA</span></li>
+              <li><span class="check-icon">✓</span> <span>Modèles de factures et reçus illimités</span></li>
             </ul>
             <div class="plan-action">
               <a href="#se-connecter" class="btn btn-outline btn-block action-login">Choisir la formule Pro</a>
             </div>
           </div>
+        </div>
+
+        <!-- Programme de Partenariat DubaGest -->
+        <div class="plan-card" style="margin-top: 2rem; max-width: 960px; margin-left: auto; margin-right: auto;">
+          <div class="plan-badge">Programme de Partenariat</div>
+          <h3 class="plan-title" style="margin-top: 0.5rem;">Devenez Partenaire DubaGest &amp; gagnez des commissions à vie</h3>
+          <p class="plan-desc">
+            Présentez DubaGest aux boutiques physiques et percevez une commission sur chaque abonnement payé et renouvelé par vos clients apportés :
+          </p>
+          <div style="overflow-x: auto; margin: 1rem 0;">
+            <table style="width: 100%; border-collapse: collapse; font-size: 0.92rem; text-align: left;">
+              <thead>
+                <tr style="background: rgba(30, 126, 78, 0.12);">
+                  <th style="padding: 10px 12px; border-bottom: 1px solid #cbd5e1;">Formule d'abonnement</th>
+                  <th style="padding: 10px 12px; border-bottom: 1px solid #cbd5e1;">Clients apportés</th>
+                  <th style="padding: 10px 12px; border-bottom: 1px solid #cbd5e1;">Commission</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">1 000 FCFA</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">Moins de 100 clients / À partir de 100</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;"><strong>15 %</strong> (150 F) / <strong>20 %</strong> (200 F)</td></tr>
+                <tr><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">2 000 FCFA</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">Moins de 80 clients / À partir de 80</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;"><strong>15 %</strong> (300 F) / <strong>20 %</strong> (400 F)</td></tr>
+                <tr><td style="padding: 8px 12px;">5 000 FCFA</td><td style="padding: 8px 12px;">Moins de 50 clients / À partir de 50</td><td style="padding: 8px 12px;"><strong>15 %</strong> (750 F) / <strong>20 %</strong> (1 000 F)</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="plan-desc" style="font-size: 0.85rem;">
+            Commission due à vie sur chaque renouvellement payé (client rattaché par code partenaire ou validation équipe).
+          </p>
         </div>
       </div>
     </section>
@@ -615,20 +721,20 @@
               Vous préférez installer directement le fichier APK officiel signé sur votre appareil Android ? Téléchargez-le en toute sécurité.
             </p>
             <div class="download-meta">
-              <span>Version officielle <strong>1.0.3</strong></span>
+              <span>Version officielle <strong>1.0.6</strong></span>
               <span>•</span>
-              <span>Taille : <strong>109 Mo</strong></span>
+              <span>Taille : <strong>114.1 Mo</strong></span>
               <span>•</span>
-              <span>Mise à jour : <strong>Novembre 2026</strong></span>
+              <span>Mise à jour : <strong>Décembre 2026</strong></span>
             </div>
           </div>
 
           <div class="download-actions-grid">
-            <a href="https://github.com/moromali223-png/DubaGest/releases/download/v1.0.3/DubaGest-Android.apk" class="btn btn-primary btn-lg action-apk" target="_blank" rel="noopener noreferrer">
+            <a href="https://github.com/moromali223-png/DubaGest/releases/download/v1.0.6/DubaGest-Android.apk" class="btn btn-primary btn-lg action-apk" target="_blank" rel="noopener noreferrer">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
-              <span>Télécharger l'APK Android (109 Mo)</span>
+              <span>Télécharger l'APK Android (53.3 Mo)</span>
             </a>
             <a href="https://app.dubagest.com" class="btn btn-secondary btn-lg action-login" target="_blank" rel="noopener noreferrer">
               <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -966,8 +1072,8 @@
         <a href="https://app.dubagest.com" target="_blank" rel="noopener noreferrer" class="btn btn-primary action-login">
           Ouvrir DubaGest PWA
         </a>
-        <a href="https://github.com/moromali223-png/DubaGest/releases/download/v1.0.3/DubaGest-Android.apk" class="btn btn-secondary action-apk" target="_blank" rel="noopener noreferrer">
-          Télécharger l'APK (109 Mo)
+        <a href="https://github.com/moromali223-png/DubaGest/releases/download/v1.0.6/DubaGest-Android.apk" class="btn btn-secondary action-apk" target="_blank" rel="noopener noreferrer">
+          Télécharger l'APK (114.1 Mo)
         </a>
         <button class="btn btn-outline" onclick="closeModal('modal-android-manual')">Fermer</button>
       </div>
