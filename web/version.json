@@ -1,16 +1,16 @@
 {
     "version": 1,
-    "updated_at": "2026-12-05T14:10:00.000Z",
+    "updated_at": "2026-12-05T14:51:00.134Z",
     "android": {
         "latest_version": "1.0.6",
         "version_code": 9,
         "minimum_supported_version": "1.0.0",
         "minimum_supported_code": 1,
         "apk_url": "https://dubagest.com/downloads/DubaGest-Android.apk",
-        "sha256": "ea21f0bb716f190f962a0f86616420e56b58f3ef9b4637ffa1c23796af1007a5",
-        "file_size": 119685663,
+        "sha256": "1eae6d0a7965703341a0bc6def9168cccae89e5b04126428381a649c97b227f0",
+        "file_size": 55935315,
         "force_update": false,
-        "release_date": "2026-12-02",
+        "release_date": "2026-12-05",
         "release_notes": [
             "Mise à jour Android officielle DubaGest v1.0.6",
             "Comptabilité professionnelle SYSCOHADA 100 % automatique (Pro, export PDF & CSV)",
@@ -24,7 +24,7 @@
         "latest_version": "1.0.6",
         "minimum_supported_version": "1.0.0",
         "force_update": false,
-        "release_date": "2026-12-02",
+        "release_date": "2026-12-05",
         "release_notes": [
             "Mise à jour PWA officielle DubaGest v1.0.6",
             "Comptabilité professionnelle SYSCOHADA 100 % automatique (Pro, export PDF & CSV)",
