@@ -207,7 +207,7 @@ async function main() {
       version_code: 12,
       minimum_supported_version: '1.0.0',
       minimum_supported_code: 1,
-      apk_url: 'https://dubagest.com/downloads/DubaGest-Android.apk',
+      apk_url: `https://github.com/moromali223-png/DubaGest/releases/download/${tag}/DubaGest-Android.apk`,
       sha256: sha256Hash,
       file_size: fileSize,
       force_update: false,
