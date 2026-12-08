@@ -41,13 +41,17 @@ class DialogMiseAJour extends ConsumerWidget {
         backgroundColor: Colors.white,
         insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 440),
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+          constraints: BoxConstraints(
+            maxWidth: 440,
+            maxHeight: MediaQuery.sizeOf(context).height * 0.88,
+          ),
+          child: SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(22, 20, 22, 20),
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
                 // En-tête : Logo + Titre + Badge version
                 Row(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -229,7 +233,12 @@ class DialogMiseAJour extends ConsumerWidget {
                         Expanded(
                           child: Text(
                             state.errorMessage!,
-                            style: const TextStyle(fontSize: 11.5, color: Color(0xFF991B1B)),
+                            maxLines: 4,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              fontSize: 11.5,
+                              color: Color(0xFF991B1B),
+                            ),
                           ),
                         ),
                       ],
@@ -288,7 +297,8 @@ class DialogMiseAJour extends ConsumerWidget {
                     ),
                   ],
                 ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

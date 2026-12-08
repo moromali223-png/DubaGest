@@ -1,18 +1,21 @@
 {
     "version": 1,
-    "updated_at": "2026-12-05T20:32:22Z",
+    "updated_at": "2026-12-08T14:29:50Z",
     "android": {
-        "latest_version": "1.0.8",
-        "version_code": 11,
+        "latest_version": "1.0.9",
+        "version_code": 12,
         "minimum_supported_version": "1.0.0",
         "minimum_supported_code": 1,
         "apk_url": "https://dubagest.com/downloads/DubaGest-Android.apk",
-        "sha256": "f378d5cfb77308f85d0eae2d5d40a44f1a15e389dd7e31e801447aba250defb5",
-        "file_size": 117850491,
+        "sha256": "d6432fe7b7a42cb4faced6e782f70e6191ea0a7f9d7c4d7c16e6550e085d5890",
+        "file_size": 51838452,
         "force_update": false,
-        "release_date": "2026-12-05",
+        "release_date": "2026-12-08",
         "release_notes": [
-            "Mise à jour Android officielle DubaGest v1.0.8",
+            "Mise à jour Android officielle DubaGest v1.0.9",
+            "Téléchargement reprenable après une interruption réseau",
+            "Messages d’erreur simplifiés et fenêtre de mise à jour défilable",
+            "APK Android ARM64 optimisé pour réduire la taille du téléchargement",
             "Correction des lots créés en double lors de la réception d'un achat",
             "Vérification cryptographique intégrale SHA-256"
         ]

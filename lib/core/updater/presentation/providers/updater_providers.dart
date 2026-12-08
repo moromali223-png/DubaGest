@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:http/http.dart' as http;
 
 import '../../../utils/app_logger.dart';
 import '../../data/datasources/update_remote_data_source.dart';
@@ -70,7 +72,9 @@ final apkDownloadServiceProvider = Provider<ApkDownloadService>((ref) {
   return ApkDownloadService();
 });
 
-final updaterNotifierProvider = NotifierProvider<UpdaterNotifier, UpdaterState>(UpdaterNotifier.new);
+final updaterNotifierProvider = NotifierProvider<UpdaterNotifier, UpdaterState>(
+  UpdaterNotifier.new,
+);
 
 class UpdaterNotifier extends Notifier<UpdaterState> {
   @override
@@ -78,8 +82,10 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
     return const UpdaterState();
   }
 
-  UpdateRemoteDataSource get _remoteSource => ref.read(updateRemoteDataSourceProvider);
-  ApkDownloadService get _downloadService => ref.read(apkDownloadServiceProvider);
+  UpdateRemoteDataSource get _remoteSource =>
+      ref.read(updateRemoteDataSourceProvider);
+  ApkDownloadService get _downloadService =>
+      ref.read(apkDownloadServiceProvider);
 
   /// Vérifie la disponibilité d'une nouvelle version sur Cloudflare
   Future<void> verifierMiseAJour({bool manuel = false}) async {
@@ -90,7 +96,9 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
       if (info == null) {
         state = state.copyWith(
           status: manuel ? UpdaterStatus.error : UpdaterStatus.idle,
-          errorMessage: manuel ? 'Impossible de joindre le serveur de mise à jour.' : null,
+          errorMessage: manuel
+              ? 'Impossible de joindre le serveur de mise à jour.'
+              : null,
         );
         return;
       }
@@ -107,7 +115,10 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
         );
       }
     } catch (e) {
-      AppLogger.warning('Erreur lors de la vérification de mise à jour: $e', tag: 'updater');
+      AppLogger.warning(
+        'Erreur lors de la vérification de mise à jour: $e',
+        tag: 'updater',
+      );
       state = state.copyWith(
         status: manuel ? UpdaterStatus.error : UpdaterStatus.idle,
         errorMessage: 'Erreur réseau lors de la vérification : $e',
@@ -126,7 +137,8 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
     if (info == null || info.apkUrl.isEmpty) {
       state = state.copyWith(
         status: UpdaterStatus.error,
-        errorMessage: 'Lien de téléchargement manquant dans le manifeste officiel.',
+        errorMessage:
+            'Lien de téléchargement manquant dans le manifeste officiel.',
       );
       return;
     }
@@ -163,7 +175,8 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
         await _downloadService.openInstallPermissionSettings();
         state = state.copyWith(
           status: UpdaterStatus.readyToInstall,
-          errorMessage: 'Veuillez autoriser l\'installation d\'applications dans les réglages Android qui viennent de s\'ouvrir, puis revenez ici appuyer sur "Installer maintenant".',
+          errorMessage:
+              'Veuillez autoriser l\'installation d\'applications dans les réglages Android qui viennent de s\'ouvrir, puis revenez ici appuyer sur "Installer maintenant".',
         );
         return;
       }
@@ -171,12 +184,28 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
       // Lancement de l'installeur Android
       await _downloadService.triggerInstall(apkFile);
     } catch (e) {
-      AppLogger.warning('Échec du téléchargement ou de l\'installation: $e', tag: 'updater');
+      AppLogger.warning(
+        'Échec du téléchargement ou de l\'installation (${e.runtimeType}).',
+        tag: 'updater',
+      );
       state = state.copyWith(
         status: UpdaterStatus.error,
-        errorMessage: 'Échec de la mise à jour : $e',
+        errorMessage: _downloadErrorMessage(e),
       );
     }
+  }
+
+  String _downloadErrorMessage(Object error) {
+    if (error is SocketException ||
+        error is TimeoutException ||
+        error is HttpException ||
+        error is http.ClientException) {
+      return 'Le téléchargement a été interrompu. Vérifiez votre connexion puis réessayez.';
+    }
+    if (error is FormatException || error is StateError) {
+      return 'Le fichier reçu est incomplet ou invalide. Appuyez sur Réessayer.';
+    }
+    return 'La mise à jour n’a pas pu être installée. Réessayez.';
   }
 
   /// Réessaie l'installation si l'APK est déjà téléchargé
@@ -193,7 +222,8 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
           await _downloadService.openInstallPermissionSettings();
           state = state.copyWith(
             status: UpdaterStatus.readyToInstall,
-            errorMessage: 'Veuillez autoriser l\'installation d\'applications dans les réglages Android, puis réappuyez sur "Installer maintenant".',
+            errorMessage:
+                'Veuillez autoriser l\'installation d\'applications dans les réglages Android, puis réappuyez sur "Installer maintenant".',
           );
           return;
         }
@@ -202,9 +232,13 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
         await telechargerEtInstaller();
       }
     } catch (e) {
+      AppLogger.warning(
+        'Échec de l\'installation de la mise à jour (${e.runtimeType}).',
+        tag: 'updater',
+      );
       state = state.copyWith(
         status: UpdaterStatus.error,
-        errorMessage: 'Impossible de lancer l\'installeur: $e',
+        errorMessage: 'Impossible de lancer l’installation Android. Réessayez.',
       );
     }
   }
@@ -220,7 +254,10 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
     try {
       reloadPwaPage();
     } catch (e) {
-      AppLogger.warning('Erreur application mise à jour PWA: $e', tag: 'updater');
+      AppLogger.warning(
+        'Erreur application mise à jour PWA: $e',
+        tag: 'updater',
+      );
     }
   }
 
@@ -229,4 +266,3 @@ class UpdaterNotifier extends Notifier<UpdaterState> {
     state = state.copyWith(status: UpdaterStatus.idle);
   }
 }
-

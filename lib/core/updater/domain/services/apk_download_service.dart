@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
@@ -8,32 +9,37 @@ import 'package:path_provider/path_provider.dart';
 
 import '../../../utils/app_logger.dart';
 
-class _DigestAccumulator implements Sink<Digest> {
-  Digest? digest;
-
-  @override
-  void add(Digest data) => digest = data;
-
-  @override
-  void close() {}
-}
-
-typedef DownloadProgressCallback = void Function(double progress, int receivedBytes, int totalBytes);
+typedef DownloadProgressCallback =
+    void Function(double progress, int receivedBytes, int totalBytes);
 
 class ApkDownloadService {
-  ApkDownloadService({http.Client? httpClient}) : _client = httpClient ?? http.Client();
+  ApkDownloadService({
+    http.Client? httpClient,
+    Future<Directory> Function()? temporaryDirectoryProvider,
+  }) : _client = httpClient ?? http.Client(),
+       _temporaryDirectoryProvider =
+           temporaryDirectoryProvider ?? getTemporaryDirectory;
 
   final http.Client _client;
-  static const MethodChannel _nativeChannel = MethodChannel('com.example.dubagest/updater');
+  final Future<Directory> Function() _temporaryDirectoryProvider;
+  static const MethodChannel _nativeChannel = MethodChannel(
+    'com.example.dubagest/updater',
+  );
+  static const int _maxDownloadAttempts = 4;
 
   /// Vérifie si Android autorise DubaGest à installer des applications inconnues (Android 8.0+)
   Future<bool> canRequestPackageInstalls() async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return false;
     try {
-      final allowed = await _nativeChannel.invokeMethod<bool>('canRequestPackageInstalls');
+      final allowed = await _nativeChannel.invokeMethod<bool>(
+        'canRequestPackageInstalls',
+      );
       return allowed ?? true;
     } catch (e) {
-      AppLogger.warning('Erreur vérification permission installation: $e', tag: 'updater');
+      AppLogger.warning(
+        'Erreur vérification permission installation: $e',
+        tag: 'updater',
+      );
       return true;
     }
   }
@@ -44,7 +50,10 @@ class ApkDownloadService {
     try {
       await _nativeChannel.invokeMethod('openInstallPermissionSettings');
     } catch (e) {
-      AppLogger.warning('Erreur ouverture réglages installation: $e', tag: 'updater');
+      AppLogger.warning(
+        'Erreur ouverture réglages installation: $e',
+        tag: 'updater',
+      );
     }
   }
 
@@ -57,111 +66,245 @@ class ApkDownloadService {
     required DownloadProgressCallback onProgress,
   }) async {
     if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) {
-      throw UnsupportedError('Le téléchargement d\'APK est réservé aux appareils Android.');
+      throw UnsupportedError(
+        'Le téléchargement d\'APK est réservé aux appareils Android.',
+      );
     }
 
-    Uri currentUri = Uri.parse(apkUrl);
-    http.StreamedResponse? streamedResponse;
-    int redirectCount = 0;
+    final targetHash = expectedSha256.trim().toLowerCase();
+    if (targetHash.isNotEmpty &&
+        !RegExp(r'^[a-f0-9]{64}$').hasMatch(targetHash)) {
+      throw const FormatException(
+        'Le manifeste contient une empreinte SHA-256 invalide.',
+      );
+    }
+    if (expectedFileSize < 0) {
+      throw const FormatException(
+        'La taille de l\'APK dans le manifeste est invalide.',
+      );
+    }
+
+    final cacheDir = await _temporaryDirectoryProvider();
+    final cacheKey = sha256
+        .convert(utf8.encode('$targetHash:$expectedFileSize'))
+        .toString();
+    final partialFile = File('${cacheDir.path}/dubagest_update_$cacheKey.part');
+    final apkFile = File('${cacheDir.path}/dubagest_update_$cacheKey.apk');
+
+    if (await _isVerifiedApk(apkFile, targetHash, expectedFileSize)) {
+      return apkFile;
+    }
+    if (await apkFile.exists()) await apkFile.delete();
+
+    for (var attempt = 0; attempt < _maxDownloadAttempts; attempt++) {
+      try {
+        if (await _isVerifiedApk(partialFile, targetHash, expectedFileSize)) {
+          return await partialFile.rename(apkFile.path);
+        }
+
+        var receivedBytes = await partialFile.exists()
+            ? await partialFile.length()
+            : 0;
+        if (expectedFileSize > 0 && receivedBytes >= expectedFileSize) {
+          await partialFile.delete();
+          receivedBytes = 0;
+        }
+        final response = await _sendFollowingRedirects(
+          Uri.parse(apkUrl),
+          receivedBytes,
+        );
+
+        if (receivedBytes > 0 && response.statusCode == 200) {
+          await partialFile.delete();
+          receivedBytes = 0;
+        } else if (response.statusCode == 206) {
+          _validatePartialResponse(response, receivedBytes, expectedFileSize);
+        } else if (response.statusCode != 200) {
+          throw _DownloadHttpException(response.statusCode);
+        }
+
+        final totalBytes = _responseTotalBytes(
+          response,
+          receivedBytes,
+          expectedFileSize,
+        );
+        final sink = partialFile.openWrite(
+          mode: receivedBytes > 0 ? FileMode.append : FileMode.write,
+        );
+        try {
+          await for (final chunk in response.stream.timeout(
+            const Duration(seconds: 45),
+          )) {
+            sink.add(chunk);
+            receivedBytes += chunk.length;
+            final progress = totalBytes > 0
+                ? (receivedBytes / totalBytes).clamp(0.0, 1.0)
+                : 0.0;
+            onProgress(progress, receivedBytes, totalBytes);
+          }
+        } finally {
+          await sink.flush();
+          await sink.close();
+        }
+
+        final actualSize = await partialFile.length();
+        if (actualSize == 0) {
+          throw const FormatException('Le fichier téléchargé est vide.');
+        }
+        if (expectedFileSize > 0 && actualSize < expectedFileSize) {
+          throw const _IncompleteDownloadException();
+        }
+        if (expectedFileSize > 0 && actualSize > expectedFileSize) {
+          throw const FormatException(
+            'La taille du fichier téléchargé ne correspond pas au manifeste.',
+          );
+        }
+
+        final actualHash = await _fileSha256(partialFile);
+        if (targetHash.isNotEmpty && actualHash != targetHash) {
+          throw StateError(
+            'L\'empreinte SHA-256 du fichier ne correspond pas au manifeste.',
+          );
+        }
+
+        if (await apkFile.exists()) await apkFile.delete();
+        final verifiedApk = await partialFile.rename(apkFile.path);
+        AppLogger.info(
+          'APK vérifié avec succès (SHA-256: $actualHash)',
+          tag: 'updater',
+        );
+        return verifiedApk;
+      } catch (error) {
+        if (!_isRetryable(error) || attempt == _maxDownloadAttempts - 1) {
+          if (!_isRetryable(error) && await partialFile.exists()) {
+            await partialFile.delete();
+          }
+          rethrow;
+        }
+
+        AppLogger.warning(
+          'Téléchargement interrompu, nouvel essai ${attempt + 2}/$_maxDownloadAttempts (${error.runtimeType}).',
+          tag: 'updater',
+        );
+        await Future<void>.delayed(
+          Duration(milliseconds: 500 * (1 << attempt)),
+        );
+      }
+    }
+
+    throw const HttpException('Le téléchargement de la mise à jour a échoué.');
+  }
+
+  Future<http.StreamedResponse> _sendFollowingRedirects(
+    Uri initialUri,
+    int offset,
+  ) async {
+    var currentUri = initialUri;
     const maxRedirects = 8;
 
-    while (redirectCount < maxRedirects) {
-      final request = http.Request('GET', currentUri);
-      request.followRedirects = false;
-      request.headers['User-Agent'] = 'DubaGest-Android-Updater';
-      final response = await _client.send(request);
+    for (
+      var redirectCount = 0;
+      redirectCount <= maxRedirects;
+      redirectCount++
+    ) {
+      final request = http.Request('GET', currentUri)
+        ..followRedirects = false
+        ..headers['User-Agent'] = 'DubaGest-Android-Updater'
+        ..headers['Accept-Encoding'] = 'identity';
+      if (offset > 0) request.headers['Range'] = 'bytes=$offset-';
 
-      if (response.statusCode >= 300 && response.statusCode < 400) {
-        final location = response.headers['location'];
-        if (location == null || location.isEmpty) {
-          throw HttpException('Redirection sans cible reçue du serveur (${response.statusCode})');
-        }
-        currentUri = currentUri.resolve(location);
-        redirectCount++;
-        continue;
+      final response = await _client
+          .send(request)
+          .timeout(const Duration(seconds: 45));
+      if (response.statusCode < 300 || response.statusCode >= 400) {
+        return response;
       }
 
-      if (response.statusCode == 200) {
-        streamedResponse = response;
-        break;
+      final location = response.headers['location'];
+      await response.stream.drain<void>();
+      if (location == null || location.isEmpty) {
+        throw const FormatException(
+          'Le serveur a envoyé une redirection sans destination.',
+        );
       }
-
-      throw HttpException('Échec du téléchargement HTTP ${response.statusCode}');
+      if (redirectCount == maxRedirects) {
+        throw const HttpException('Nombre maximal de redirections dépassé.');
+      }
+      currentUri = currentUri.resolve(location);
     }
 
-    if (streamedResponse == null) {
-      throw const HttpException('Nombre maximal de redirections dépassé.');
-    }
+    throw const HttpException('Nombre maximal de redirections dépassé.');
+  }
 
-    final totalBytes = streamedResponse.contentLength ?? expectedFileSize;
-
-    final cacheDir = await getTemporaryDirectory();
-    final apkFile = File('${cacheDir.path}/dubagest_update.apk');
-    if (await apkFile.exists()) {
-      await apkFile.delete();
-    }
-
-    final sink = apkFile.openWrite();
-    final digestAccumulator = _DigestAccumulator();
-    final sha256Sink = sha256.startChunkedConversion(digestAccumulator);
-
-    int receivedBytes = 0;
-    final completer = Completer<void>();
-
-    final subscription = streamedResponse.stream.listen(
-      (chunk) {
-        receivedBytes += chunk.length;
-        sink.add(chunk);
-        sha256Sink.add(chunk);
-
-        final progress = totalBytes > 0 ? (receivedBytes / totalBytes).clamp(0.0, 1.0) : 0.0;
-        onProgress(progress, receivedBytes, totalBytes);
-      },
-      onError: (e) {
-        if (!completer.isCompleted) completer.completeError(e);
-      },
-      onDone: () {
-        if (!completer.isCompleted) completer.complete();
-      },
-      cancelOnError: true,
-    );
-
-    try {
-      await completer.future;
-    } finally {
-      await subscription.cancel();
-      sha256Sink.close();
-      await sink.flush();
-      await sink.close();
-    }
-
-    // 1. Vérification de la taille
-    final actualSize = await apkFile.length();
-    if (actualSize == 0) {
-      await apkFile.delete();
-      throw const FormatException('Le fichier téléchargé est vide.');
-    }
-    if (expectedFileSize > 0 && actualSize != expectedFileSize) {
-      AppLogger.warning(
-        'Avertissement taille APK: attendu $expectedFileSize, reçu $actualSize',
-        tag: 'updater',
+  void _validatePartialResponse(
+    http.StreamedResponse response,
+    int offset,
+    int expectedFileSize,
+  ) {
+    final contentRange = response.headers['content-range'];
+    final match = contentRange == null
+        ? null
+        : RegExp(r'^bytes (\d+)-(\d+)/(\d+|\*)$').firstMatch(contentRange);
+    if (match == null || int.parse(match.group(1)!) != offset) {
+      throw const FormatException(
+        'Le serveur a répondu avec une plage de téléchargement invalide.',
       );
     }
-
-    // 2. Vérification cryptographique stricte de l'empreinte SHA-256 (calculée en streaming)
-    final actualHash = digestAccumulator.digest?.toString().toLowerCase() ?? '';
-    final targetHash = expectedSha256.trim().toLowerCase();
-
-    if (targetHash.isNotEmpty && actualHash != targetHash) {
-      await apkFile.delete();
-      throw StateError(
-        'Intégrité corrompue : l\'empreinte SHA-256 ne correspond pas au manifeste officiel.\n'
-        'Calculé: $actualHash\nAttendu: $targetHash',
+    final total = int.tryParse(match.group(3)!);
+    if (expectedFileSize > 0 && total != expectedFileSize) {
+      throw const FormatException(
+        'La taille du fichier ne correspond pas au manifeste.',
       );
     }
+  }
 
-    AppLogger.info('APK vérifié avec succès (SHA-256: $actualHash)', tag: 'updater');
-    return apkFile;
+  int _responseTotalBytes(
+    http.StreamedResponse response,
+    int offset,
+    int expectedFileSize,
+  ) {
+    final contentRange = response.headers['content-range'];
+    if (contentRange != null) {
+      final match = RegExp(r'^bytes \d+-\d+/(\d+)$').firstMatch(contentRange);
+      final total = match == null ? null : int.tryParse(match.group(1)!);
+      if (total != null) return total;
+    }
+    return expectedFileSize > 0
+        ? expectedFileSize
+        : (response.contentLength ?? 0) + offset;
+  }
+
+  Future<bool> _isVerifiedApk(
+    File file,
+    String expectedHash,
+    int expectedSize,
+  ) async {
+    if (!await file.exists()) return false;
+    final size = await file.length();
+    if (size == 0 || (expectedSize > 0 && size != expectedSize)) return false;
+    if (expectedHash.isEmpty) return true;
+    return await _fileSha256(file) == expectedHash;
+  }
+
+  Future<String> _fileSha256(File file) async {
+    final digest = await sha256.bind(file.openRead()).first;
+    return digest.toString().toLowerCase();
+  }
+
+  bool _isRetryable(Object error) {
+    if (error is SocketException ||
+        error is TimeoutException ||
+        error is http.ClientException ||
+        error is _IncompleteDownloadException) {
+      return true;
+    }
+    if (error is _DownloadHttpException) {
+      return error.statusCode == 408 ||
+          error.statusCode == 429 ||
+          error.statusCode == 403 ||
+          error.statusCode >= 500;
+    }
+    return false;
   }
 
   /// Déclenche l'installeur officiel Android pour appliquer la mise à jour par-dessus l'ancienne
@@ -173,9 +316,21 @@ class ApkDownloadService {
       });
       return success ?? false;
     } catch (e) {
-      AppLogger.warning('Erreur lors du déclenchement de l\'installation: $e', tag: 'updater');
+      AppLogger.warning(
+        'Erreur lors du déclenchement de l\'installation: $e',
+        tag: 'updater',
+      );
       rethrow;
     }
   }
 }
 
+class _DownloadHttpException implements Exception {
+  const _DownloadHttpException(this.statusCode);
+
+  final int statusCode;
+}
+
+class _IncompleteDownloadException implements Exception {
+  const _IncompleteDownloadException();
+}

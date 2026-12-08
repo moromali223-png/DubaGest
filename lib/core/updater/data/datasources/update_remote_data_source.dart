@@ -137,7 +137,7 @@ class UpdateRemoteDataSource {
       if (apkUrl.isEmpty ||
           apkUrl.contains('dubagest.com/downloads/DubaGest-Android.apk')) {
         apkUrl =
-            'https://github.com/moromali223-png/DubaGest/releases/download/v1.0.7/DubaGest-Android.apk';
+            'https://github.com/moromali223-png/DubaGest/releases/download/v1.0.9/DubaGest-Android.apk';
       }
       final sha256 = config['sha256'] as String? ?? '';
       final fileSize = (config['file_size'] as num?)?.toInt() ?? 0;

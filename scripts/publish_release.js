@@ -117,8 +117,8 @@ async function main() {
 
   const token = getGitHubToken();
   const repo = 'moromali223-png/DubaGest';
-  const tag = 'v1.0.8';
-  const releaseName = 'DubaGest v1.0.8';
+  const tag = 'v1.0.9';
+  const releaseName = 'DubaGest v1.0.9';
 
   // 1. Get or create release
   console.log('\nChecking existing releases...');
@@ -151,7 +151,7 @@ async function main() {
       tag_name: tag,
       target_commitish: 'main',
       name: releaseName,
-      body: 'Release officielle DubaGest Android v1.0.8 (versionCode 11)\n\n- Correctif des lots créés en double lors de la réception d’un achat\n- Mises à jour in-app transparentes sans désinstallation\n- Vérification d\'intégrité SHA-256',
+      body: 'Release officielle DubaGest Android v1.0.9 (versionCode 12)\n\n- Reprise automatique des téléchargements interrompus\n- Réduction de la taille de l’APK Android ARM64\n- Vérification d\'intégrité SHA-256',
       draft: false,
       prerelease: false
     });
@@ -203,8 +203,8 @@ async function main() {
     manifest.updated_at = nowIso;
     manifest.android = {
       ...manifest.android,
-      latest_version: '1.0.8',
-      version_code: 11,
+      latest_version: '1.0.9',
+      version_code: 12,
       minimum_supported_version: '1.0.0',
       minimum_supported_code: 1,
       apk_url: 'https://dubagest.com/downloads/DubaGest-Android.apk',
